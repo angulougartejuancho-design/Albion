@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Albion Market Comparator">
+  <defs>
+    <linearGradient id="gold" x1="16" x2="64" y1="8" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4c65a"/>
+      <stop offset="1" stop-color="#9b641f"/>
+    </linearGradient>
+  </defs>
+  <path fill="#151008" stroke="url(#gold)" stroke-width="4" d="M40 5 72 22v36L40 75 8 58V22z"/>
+  <path fill="url(#gold)" d="M40 17 60 28v23L40 63 20 51V28z"/>
+  <path fill="#171e25" d="M40 25 52 32v14L40 55 28 46V32z"/>
+  <path fill="#f4c65a" d="M34 36h12v5H34zm0 8h18v5H34z"/>
+</svg>
