@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Albion Market Comparator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" data-view-link="dashboard" aria-label="Albion Market Comparator">
+        <img src="assets/icons/market-mark.svg" alt="" width="38" height="38">
+        <span>
+          <strong>Albion</strong>
+          <small>Market Comparator</small>
+        </span>
+      </a>
+
+      <nav class="nav-list" aria-label="Secciones">
+        <button class="nav-link active" type="button" data-view-link="dashboard">
+          <span class="nav-icon">$</span>
+          Dashboard
+        </button>
+        <button class="nav-link" type="button" data-view-link="comparator">
+          <span class="nav-icon">%</span>
+          Comparador
+        </button>
+        <button class="nav-link" type="button" data-view-link="massive">
+          <span class="nav-icon">#</span>
+          Comparacion masiva
+        </button>
+        <button class="nav-link" type="button" data-view-link="ranking">
+          <span class="nav-icon">^</span>
+          Ranking
+        </button>
+        <button class="nav-link" type="button" data-view-link="database">
+          <span class="nav-icon">*</span>
+          Base local
+        </button>
+        <button class="nav-link" type="button" data-view-link="export">
+          <span class="nav-icon">v</span>
+          Exportacion
+        </button>
+      </nav>
+
+      <div class="sidebar-panel">
+        <span class="panel-kicker">Offline</span>
+        <p>Datos manuales guardados en este navegador.</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu">Menu</button>
+        <div>
+          <p class="eyebrow">Albion Online trading desk</p>
+          <h1>Market Comparator</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" type="button" data-action="load-sample">Demo</button>
+          <button class="primary-button" type="button" data-action="new-item">Nuevo articulo</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard" data-view="dashboard">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Resumen</p>
+            <h2>Dashboard de oportunidades</h2>
+          </div>
+          <span class="status-pill" data-storage-status>LocalStorage activo</span>
+        </div>
+        <div class="metric-grid" data-dashboard-cards></div>
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Mejor oportunidad</h3>
+              <span class="mini-label">Live</span>
+            </div>
+            <div class="opportunity-spotlight" data-best-opportunity></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Historial local</h3>
+              <button class="text-button" type="button" data-action="clear-history">Limpiar</button>
+            </div>
+            <div class="history-list" data-history-list></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-comparator" data-view="comparator">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Analisis individual</p>
+          <h2>Comparador por articulo</h2>
+          </div>
+        </div>
+
+        <div class="content-grid wide-left">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Articulo</h3>
+              <select data-item-selector aria-label="Seleccionar articulo"></select>
+            </div>
+
+            <form class="item-form" data-item-form>
+              <label>
+                <span>Nombre</span>
+                <input type="text" name="name" placeholder="Leather, Bag, Cape">
+              </label>
+              <label>
+                <span>Tier</span>
+                <select name="tier">
+                  <option value="T2">T2</option>
+                  <option value="T3">T3</option>
+                  <option value="T4">T4</option>
+                  <option value="T5">T5</option>
+                  <option value="T6">T6</option>
+                  <option value="T7">T7</option>
+                  <option value="T8" selected>T8</option>
+                </select>
+              </label>
+              <label>
+                <span>Encantamiento</span>
+                <select name="enchantment">
+                  <option value="0">.0</option>
+                  <option value="1">.1</option>
+                  <option value="2">.2</option>
+                  <option value="3">.3</option>
+                  <option value="4">.4</option>
+                </select>
+              </label>
+            </form>
+
+            <div class="city-price-grid" data-price-inputs></div>
+
+            <div class="button-row">
+              <button class="primary-button" type="button" data-action="save-current">Guardar</button>
+              <button class="ghost-button" type="button" data-action="duplicate-current">Duplicar</button>
+              <button class="danger-button" type="button" data-action="delete-current">Eliminar</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Calculadora comercial</h3>
+              <span class="mini-label" data-current-spread>0%</span>
+            </div>
+            <form class="trade-form" data-trade-form>
+              <label>
+                <span>Cantidad</span>
+                <input type="number" name="quantity" min="1" step="1" value="1">
+              </label>
+              <label>
+                <span>Impuesto mercado (%)</span>
+                <input type="number" name="marketTax" min="0" step="0.1" value="6.5">
+              </label>
+              <label>
+                <span>Impuesto premium (%)</span>
+                <input type="number" name="premiumTax" min="0" step="0.1" value="0">
+              </label>
+              <label>
+                <span>Costo transporte</span>
+                <input type="number" name="transportCost" min="0" step="1" value="0">
+              </label>
+            </form>
+            <div class="result-grid" data-trade-results></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-massive" data-view="massive">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Portafolio</p>
+            <h2>Comparacion masiva</h2>
+          </div>
+          <button class="primary-button" type="button" data-action="new-item">Agregar articulo</button>
+        </div>
+        <div class="massive-list" data-massive-list></div>
+      </section>
+
+      <section class="view" id="view-ranking" data-view="ranking">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Rentabilidad</p>
+            <h2>Ranking de oportunidades</h2>
+          </div>
+        </div>
+        <section class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Articulo</th>
+                  <th>Comprar en</th>
+                  <th>Vender en</th>
+                  <th>Ganancia/u</th>
+                  <th>ROI</th>
+                  <th>Diferencia</th>
+                </tr>
+              </thead>
+              <tbody data-ranking-table></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-database" data-view="database">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CRUD offline</p>
+            <h2>Base de Datos Local</h2>
+          </div>
+          <div class="button-row compact">
+            <button class="primary-button" type="button" data-action="new-item">Crear</button>
+            <button class="ghost-button" type="button" data-action="import-json">Importar JSON</button>
+          </div>
+        </div>
+        <section class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Articulo</th>
+                  <th>Comprar</th>
+                  <th>Vender</th>
+                  <th>ROI</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-database-table></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-export" data-view="export">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Archivos locales</p>
+            <h2>Exportacion</h2>
+          </div>
+        </div>
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Exportar</h3>
+            </div>
+            <p class="muted">Genera archivos CSV o JSON directamente desde el navegador.</p>
+            <div class="button-row">
+              <button class="primary-button" type="button" data-action="export-csv">CSV</button>
+              <button class="ghost-button" type="button" data-action="export-json">JSON</button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Importar JSON</h3>
+            </div>
+            <input class="file-input" type="file" accept="application/json,.json" data-json-file>
+            <textarea data-json-preview placeholder="Pega aqui un respaldo JSON"></textarea>
+            <div class="button-row">
+              <button class="primary-button" type="button" data-action="import-json-text">Importar texto</button>
+              <button class="danger-button" type="button" data-action="reset-data">Restablecer</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
